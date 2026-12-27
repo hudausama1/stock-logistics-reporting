@@ -63,11 +63,11 @@ class StockCardReport(models.TransientModel):
       self.results = []
       return
     location_ids = tuple(locations.ids)
-    self._cr.execute(
+    self.env.cr.execute(
         """
          SELECT move.date, move.product_id, line.quantity as product_qty,
             move.price_unit as product_price, move.product_uom_qty,
-            move.product_uom, move.reference,
+            move.uom_id AS product_uom, move.reference,
             line.location_id, line.location_dest_id,
             case when line.location_dest_id in %s
               then line.quantity else 0 end as product_in,
@@ -95,7 +95,7 @@ class StockCardReport(models.TransientModel):
             date_to,
         ),
     )
-    stock_card_results = self._cr.dictfetchall()
+    stock_card_results = self.env.cr.dictfetchall()
     report_line = self.env["stock.card.view"]
     self.results = [report_line.new(line).id for line in stock_card_results]
 
@@ -113,7 +113,7 @@ class StockCardReport(models.TransientModel):
   def _get_html(self):
     result = {}
     rcontext = {}
-    report = self.browse(self._context.get("active_id"))
+    report = self.browse(self.env.context.get("active_id"))
     if report:
       rcontext["o"] = report
       result["html"] = self.env["ir.qweb"]._render(

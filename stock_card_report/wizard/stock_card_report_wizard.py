@@ -1,7 +1,7 @@
 # Copyright 2019 Ecosoft Co., Ltd. (http://ecosoft.co.th)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools.safe_eval import safe_eval
 
@@ -36,7 +36,7 @@ class StockCardReportWizard(models.TransientModel):
   def _check_locations(self):
     for wizard in self:
       if not (wizard.select_all_locations or wizard.location_ids):
-        raise ValidationError(_("Select one or more locations, or select all locations."))
+        raise ValidationError(self.env._("Select one or more locations, or select all locations."))
 
   def button_export_html(self):
     self.ensure_one()

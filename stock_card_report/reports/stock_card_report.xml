@@ -7,9 +7,7 @@
     <div class="footer">
       <div class="row">
         <div class="col-6 custom_footer">
-          <span
-                        t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"
-                    />
+          <span t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')" />
         </div>
         <div class="col-6 text-right custom_footer">
           <span class="page" />
@@ -54,9 +52,9 @@
           <t t-call="stock_card_report.report_stock_card_lines_header" />
           <!-- Display initial lines -->
           <t
-                        t-set="initial"
-                        t-value="o._get_initial(o.results.filtered(lambda l: l.product_id == product and l.is_initial))"
-                    />
+            t-set="initial"
+            t-value="o._get_initial(o.results.filtered(lambda l: l.product_id == product and l.is_initial))"
+          />
           <div class="act_as_row lines">
             <div class="act_as_cell" />
             <div class="act_as_cell" />
@@ -70,25 +68,24 @@
           <!-- Display each lines -->
           <t t-set="product_balance" t-value="initial" />
           <t
-                        t-foreach="o.results.filtered(lambda l: l.product_id == product and not l.is_initial)"
-                        t-as="product_line"
-                    >
+            t-foreach="o.results.filtered(lambda l: l.product_id == product and not l.is_initial)"
+            t-as="product_line">
             <t
-                            t-set="product_balance"
-                            t-value="product_balance + product_line.product_in - product_line.product_out"
-                        />
+              t-set="product_balance"
+              t-value="product_balance + product_line.product_in - product_line.product_out"
+            />
             <t t-call="stock_card_report.report_stock_card_lines" />
           </t>
-                      <div class="act_as_row lines">
-                        <div class="act_as_cell" />
-                        <div class="act_as_cell" />
-                        <div class="act_as_cell">Closing</div>
-                        <div class="act_as_cell" />
-                        <div class="act_as_cell" />
-                        <div class="act_as_cell right">
-                          <t t-out="'{0:,.3f}'.format(product_balance)" />
-                        </div>
-                      </div>
+          <div class="act_as_row lines">
+            <div class="act_as_cell" />
+            <div class="act_as_cell" />
+            <div class="act_as_cell">Closing</div>
+            <div class="act_as_cell" />
+            <div class="act_as_cell" />
+            <div class="act_as_cell right">
+              <t t-out="'{0:,.3f}'.format(product_balance)" />
+            </div>
+          </div>
         </div>
         <p style="page-break-before:always;" />
       </div>
@@ -118,7 +115,7 @@
           <t t-else="">
             <t t-foreach="o.location_ids" t-as="location">
               <span t-field="location.display_name" />
-              <t t-if="not location_last">, </t>
+              <t t-if="not location_last">,</t>
             </t>
           </t>
         </div>

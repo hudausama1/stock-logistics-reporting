@@ -4,9 +4,9 @@
     <field name="name">Stock Card Report</field>
     <field name="tag">stock_card_report_backend</field>
     <field
-            name="context"
-            eval="{'url': 'stock/stock_card_report/output_format?active_id=:active_id', 'model': 'report.stock.card.report'}"
-        />
+      name="context"
+      eval="{'url': '/stock/stock_card_report/output_format?active_id=:active_id', 'model': 'report.stock.card.report'}"
+    />
   </record>
 
   <record id="action_stock_card_report_pdf" model="ir.actions.report">
@@ -14,10 +14,7 @@
     <field name="model">report.stock.card.report</field>
     <field name="report_type">qweb-pdf</field>
     <field name="report_name">stock_card_report.report_stock_card_report_pdf</field>
-    <field name="report_file">stock_card_report.report_stock_card_report_pdf</field>
-    <field name="print_report_name">
-      'Stock Card Report'
-    </field>
+    <field name="print_report_name">'Stock Card Report'</field>
     <field name="paperformat_id" ref="stock_card_report.paperformat_stock_card" />
   </record>
 
@@ -26,6 +23,5 @@
     <field name="model">report.stock.card.report</field>
     <field name="report_type">xlsx</field>
     <field name="report_name">stock_card_report.report_stock_card_report_xlsx</field>
-    <field name="report_file">Stock Card Report</field>
   </record>
 </odoo>
